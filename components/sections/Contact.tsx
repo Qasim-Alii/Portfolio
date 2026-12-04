@@ -11,6 +11,7 @@ import { CopyEmailButton } from "@/components/site/CopyEmailButton";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { BriefBuilder } from "@/components/contact/BriefBuilder";
 
 export function Contact() {
   return (
@@ -23,7 +24,28 @@ export function Contact() {
           className="mt-12 max-w-[15ch] font-display text-[clamp(3rem,9vw,9.5rem)] font-medium leading-[0.9] tracking-[-0.055em]"
         />
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-12">
+        {/* Project brief form */}
+        <div className="mt-20 md:mt-28">
+          <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-paper-mute">
+                Start a project
+              </p>
+              <p className="mt-3 max-w-xl font-display text-3xl font-medium leading-tight tracking-[-0.035em] md:text-4xl">
+                Three quick choices, and your brief{" "}
+                <span className="font-serif italic text-signal">writes itself</span>.
+              </p>
+            </div>
+            <p className="max-w-xs text-paper-dim">
+              It lands straight in my inbox — no forms to chase, no sales calls.
+            </p>
+          </Reveal>
+          <Reveal>
+            <BriefBuilder />
+          </Reveal>
+        </div>
+
+        <div className="mt-24 grid gap-14 border-t border-paper/10 pt-16 md:mt-32 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <a
               href={`mailto:${site.email}`}
