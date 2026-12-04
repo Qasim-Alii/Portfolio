@@ -8,7 +8,9 @@ import { cn } from "@/lib/utils";
 import animationData from "@/data/confetti.json";
 import MagicButton from "../MagicButton";
 import dynamic from "next/dynamic";
-import Lottie from "lottie-react";
+import { ErrorBoundary } from "../ErrorBoundary";
+
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 
 const GridGlobe = dynamic(() => import("./GridGlobe"), {
@@ -154,7 +156,11 @@ export const BentoGridItem = ({
           </div>
 
           {/* for the github 3d globe */}
-          {id === 2 && <GridGlobe />}
+          {id === 2 && (
+            <ErrorBoundary>
+              <GridGlobe />
+            </ErrorBoundary>
+          )}
 
           {/* Tech stack list div */}
           {id === 3 && (

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { ErrorBoundary } from "../ErrorBoundary";
 
 export const CanvasRevealEffect = ({
   animationSpeed = 0.4,
@@ -24,6 +25,7 @@ export const CanvasRevealEffect = ({
   showGradient?: boolean;
 }) => {
   return (
+    <ErrorBoundary>
     <div className={cn("h-full relative bg-white w-full", containerClassName)}>
       <div className="h-full w-full">
         <DotMatrix
@@ -45,6 +47,7 @@ export const CanvasRevealEffect = ({
         <div className="absolute inset-0 bg-gradient-to-t from-gray-950 to-[84%]" />
       )}
     </div>
+    </ErrorBoundary>
   );
 };
 

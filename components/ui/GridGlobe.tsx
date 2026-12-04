@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { ErrorBoundary } from "../ErrorBoundary";
 
 const World = dynamic(
   () => import("./Globe").then((m) => ({ default: m.World })),
@@ -429,7 +430,9 @@ const GridGlobe = () => {
         <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent dark:to-black to-white z-40" />
         {/* remove -bottom-20 */}
         <div className="absolute w-full h-72 md:h-full z-10">
-          <World data={sampleArcs} globeConfig={globeConfig} />
+          <ErrorBoundary>
+            <World data={sampleArcs} globeConfig={globeConfig} />
+          </ErrorBoundary>
         </div>
       </div>
     </div>

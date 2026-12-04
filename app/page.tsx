@@ -13,10 +13,10 @@ import { FloatingNav } from "@/components/ui/FloatingNavbar";
 
 const Home = () => {
   return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
-      <div className="max-w-7xl w-full">
-        <FloatingNav navItems={navItems} />
-        <Hero />
+    <main className="relative w-full bg-black-100 overflow-x-hidden">
+      <FloatingNav navItems={navItems} />
+      <Hero />
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-10">
         <Grid />
         <RecentProjects />
         <Clients />
