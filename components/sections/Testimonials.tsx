@@ -11,7 +11,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
-import { testimonials } from "@/data";
+import { testimonials } from "@/data/site";
 import { Container } from "@/components/site/Container";
 import { SectionHeader } from "@/components/site/SectionHeader";
 

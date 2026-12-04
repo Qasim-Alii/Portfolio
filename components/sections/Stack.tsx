@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 
 import { cn } from "@/lib/utils";
-import { companies } from "@/data";
+import { companies } from "@/data/site";
 import { skillGroups } from "@/data/site";
 import { Container } from "@/components/site/Container";
 import { SectionHeader } from "@/components/site/SectionHeader";

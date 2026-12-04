@@ -457,3 +457,71 @@ export const process = [
     body: "Production deployment, monitoring and fast follow-ups. Launch is the start of the feedback loop, not the end of it.",
   },
 ];
+
+// TODO(verify): carried over from the previous site — confirm each quote, name and title are real and approved.
+export const testimonials = [
+  {
+    quote:
+      "Qasim demonstrated exceptional technical skills. Timely delivery, clean code, and excellent problem-solving skills. Our many projects wouldn't have been a success without such attention to detail and expertise in JavaScript across the stack.",
+    name: "Sarah Johnson",
+    title: "Product Owner at Our Story",
+  },
+  {
+    quote:
+      "The project demanded seamless integration between the frontend and backend, and the results were beyond expectations. The application is responsive, efficient, and handles heavy traffic effortlessly. Truly professional work!",
+    name: "Jhon Doe",
+    title: "CTO of AMZ Geeks",
+  },
+  {
+    quote:
+      "It's refreshing to collaborate with a developer who communicates effectively and understands both the technical and business aspects of a project. Every milestone was met with professionalism and expertise. His enthusiasm for every facet of development truly stands out.",
+    name: "Michael Johnson",
+    title: "Director of AlphaStream Technologies",
+  },
+  {
+    quote:
+      "I've worked with many developers, but Qasim stands out with his dedication and technical prowess. Whether debugging complex backend issues or optimizing frontend interfaces, he always delivers excellence.",
+    name: "Moin Khan",
+    title: "CEO at Code Rivals",
+  },
+  {
+    quote:
+      "Collaborating with Qasim was a fantastic experience. His knowledge of modern JavaScript frameworks and dedication to delivering high-quality code made a significant impact on our project's success.",
+    name: "Michael Brown",
+    title: "CEO of Dogtor",
+  },
+];
+
+// TODO(verify): carried over from the previous site — confirm these are companies you actually worked with.
+export const companies = [
+  {
+    id: 1,
+    name: "cloudinary",
+    img: "/cloud.svg",
+    nameImg: "/cloudName.svg",
+  },
+  {
+    id: 2,
+    name: "appwrite",
+    img: "/app.svg",
+    nameImg: "/appName.svg",
+  },
+  {
+    id: 3,
+    name: "HOSTINGER",
+    img: "/host.svg",
+    nameImg: "/hostName.svg",
+  },
+  {
+    id: 4,
+    name: "stream",
+    img: "/s.svg",
+    nameImg: "/streamName.svg",
+  },
+  {
+    id: 5,
+    name: "docker.",
+    img: "/dock.svg",
+    nameImg: "/dockerName.svg",
+  },
+];

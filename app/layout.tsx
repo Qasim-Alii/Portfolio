@@ -9,6 +9,7 @@ import { TransitionProvider } from "@/components/providers/TransitionProvider";
 import { Nav } from "@/components/site/Nav";
 import { Cursor } from "@/components/site/Cursor";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { siteUrl } from "@/lib/site-url";
 
 const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Instrument_Serif({
@@ -19,12 +20,6 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const title = "Qasim Ali — Full-Stack JavaScript & AI Engineer";
 const description =
