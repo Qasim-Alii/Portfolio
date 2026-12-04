@@ -26,7 +26,30 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      transitionTimingFunction: {
+        expo: "cubic-bezier(0.16, 1, 0.3, 1)",
+        "in-out-expo": "cubic-bezier(0.76, 0, 0.24, 1)",
+      },
       colors: {
+        // Redesign tokens ("Signal" system)
+        ink: {
+          DEFAULT: "#0A0A0B",
+          2: "#111113",
+          3: "#18181B",
+          4: "#222226",
+        },
+        paper: {
+          DEFAULT: "#EDEDE8",
+          dim: "#A3A39D",
+          mute: "#6E6E69",
+        },
+        signal: "#C6F432",
         black: {
           DEFAULT: "#000",
           100: "#000319",
@@ -146,6 +169,24 @@ const config = {
             transform: "translate(calc(-50% - 0.5rem))",
           },
         },
+        marquee: {
+          to: { transform: "translateX(-50%)" },
+        },
+        packet: {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(0%)" },
+        },
+        "scroll-cue": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(200%)" },
+        },
+        blink: {
+          "50%": { opacity: "0" },
+        },
+        "dot-bounce": {
+          "0%, 80%, 100%": { transform: "translateY(0)", opacity: "0.35" },
+          "40%": { transform: "translateY(-3px)", opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -159,6 +200,11 @@ const config = {
         fifth: "moveInCircle 20s ease infinite",
         scroll:
           "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
+        marquee: "marquee 40s linear infinite",
+        packet: "packet 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite",
+        "scroll-cue": "scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite",
+        blink: "blink 1s steps(1) infinite",
+        "dot-bounce": "dot-bounce 1.2s ease-in-out infinite",
       },
     },
   },

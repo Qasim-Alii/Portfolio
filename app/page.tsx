@@ -1,31 +1,30 @@
-"use client";
+import { Hero } from "@/components/sections/Hero";
+import { AIShowcase } from "@/components/sections/AIShowcase";
+import { SelectedWork } from "@/components/sections/SelectedWork";
+import { ProjectIndex } from "@/components/sections/ProjectIndex";
+import { About } from "@/components/sections/About";
+import { Stack } from "@/components/sections/Stack";
+import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { Contact } from "@/components/sections/Contact";
 
-import { navItems } from "@/data";
-
-import Hero from "@/components/Hero";
-import Grid from "@/components/Grid";
-import Footer from "@/components/Footer";
-import Clients from "@/components/Clients";
-import Approach from "@/components/Approach";
-import Experience from "@/components/Experience";
-import RecentProjects from "@/components/RecentProjects";
-import { FloatingNav } from "@/components/ui/FloatingNavbar";
-
-const Home = () => {
+/*
+ * The previous sections (components/Hero, Grid, RecentProjects, Clients,
+ * Experience, Approach, Footer and components/ui/*) are kept in the repo
+ * untouched; this page now composes the redesigned sections instead.
+ */
+export default function Home() {
   return (
-    <main className="relative w-full bg-black-100 overflow-x-hidden">
-      <FloatingNav navItems={navItems} />
+    <>
       <Hero />
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-10">
-        <Grid />
-        <RecentProjects />
-        <Clients />
-        <Experience />
-        <Approach />
-        <Footer />
-      </div>
-    </main>
+      <AIShowcase />
+      <SelectedWork />
+      <ProjectIndex />
+      <About />
+      <Stack />
+      <ExperienceTimeline />
+      <Testimonials />
+      <Contact />
+    </>
   );
-};
-
-export default Home;
+}
