@@ -68,18 +68,162 @@
 
 @layer base {
   * {
-    @apply border-border !scroll-smooth;
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-black-100 text-white antialiased;
+    @apply bg-ink font-sans text-paper antialiased;
+    text-rendering: optimizeLegibility;
   }
   button {
     @apply active:outline-none;
+  }
+  ::selection {
+    background: #c6f432;
+    color: #0a0a0b;
+  }
+  :focus-visible {
+    outline: 2px solid #c6f432;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Lenis smooth scroll (https://github.com/darkroomengineering/lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
 
 @layer utilities {
   .heading {
     @apply font-bold text-4xl md:text-5xl text-center text-white;
+  }
+
+  .bg-grid-lines {
+    background-image: linear-gradient(
+        to right,
+        rgba(237, 237, 232, 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(237, 237, 232, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(237, 237, 232, 0.14);
+  }
+
+  .paused,
+  .paused * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Static film grain: one fixed layer, never animated. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #c6f432;
+  color: #0a0a0b;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Text caret used by streaming / terminal effects */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #c6f432;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* RAG diagram: pulse ring on the active node */
+.rag-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rag-pulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes rag-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+}
+
+/* Capability visuals */
+.cap-line {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: cap-draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cap-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.loop-label {
+  fill: rgba(237, 237, 232, 0.4);
+  animation: loop-hl 4s linear infinite;
+}
+@keyframes loop-hl {
+  0%,
+  24% {
+    fill: #c6f432;
+  }
+  25%,
+  100% {
+    fill: rgba(237, 237, 232, 0.4);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
