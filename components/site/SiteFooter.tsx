@@ -62,7 +62,7 @@ function Wordmark() {
   const a = "M0 180 L82 0 H118 L200 180 H167.1 L100 32.7 L32.9 180 Z";
   return (
     <svg viewBox="0 0 1489 205" className="block h-auto w-full">
-      <g fill="none" stroke="rgba(237, 237, 232, 0.4)" strokeWidth={1.5} vectorEffect="non-scaling-stroke">
+      <g fill="none" stroke="rgba(237, 237, 232, 0.28)" strokeWidth={1.5} vectorEffect="non-scaling-stroke">
         {/* Q: ring with a gap at lower right */}
         <path
           d="M117.81 175.6 A90 90 0 1 1 175.6 117.81 L147.06 108.54 A60 60 0 1 0 108.54 147.06 Z"
