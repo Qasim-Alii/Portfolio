@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 import { site } from "@/data/site";
+import { siteUrl } from "@/lib/site-url";
+import { buildBriefEmail } from "@/lib/brief-email";
 import { services, timelines } from "@/components/contact/briefData";
 
 /**
@@ -28,9 +30,6 @@ function rateLimited(ip: string) {
   hits.set(ip, recent);
   return recent.length > MAX_PER_WINDOW;
 }
-
-const escape = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -70,24 +69,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Email sending isn't configured yet." }, { status: 503 });
   }
 
-  const needs = picked.map((s) => s.label).join(", ") || "Not specified";
-  const text = [
-    `New project brief from ${name} <${email}>`,
-    "",
-    `Needs: ${needs}`,
-    `Timeline: ${timeline ?? "Not specified"}`,
-    "",
-    details || "(no extra details)",
-  ].join("\n");
-  const html = `
-    <div style="font-family:system-ui,sans-serif;line-height:1.6;color:#111">
-      <h2 style="margin:0 0 12px">New project brief</h2>
-      <p><strong>From:</strong> ${escape(name)} &lt;${escape(email)}&gt;</p>
-      <p><strong>Needs:</strong> ${escape(needs)}</p>
-      <p><strong>Timeline:</strong> ${escape(timeline ?? "Not specified")}</p>
-      <hr style="border:none;border-top:1px solid #ddd;margin:16px 0" />
-      <p style="white-space:pre-wrap">${escape(details || "(no extra details)")}</p>
-    </div>`;
+  const { subject, text, html } = buildBriefEmail({
+    name,
+    email,
+    needs: picked.map((s) => s.label),
+    timeline,
+    details,
+    siteUrl,
+    ownerName: site.name,
+  });
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -96,7 +86,7 @@ export async function POST(req: Request) {
       from: process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO_EMAIL || site.email],
       reply_to: email,
-      subject: `Project brief — ${needs} (${name})`,
+      subject,
       text,
       html,
     }),
