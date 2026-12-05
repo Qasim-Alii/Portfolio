@@ -203,7 +203,17 @@ function Slot({ value }: { value: string }) {
   );
 }
 
-function SentState({ name, email, onReset }: { name: string; email: string; onReset: () => void }) {
+function SentState({
+  name,
+  email,
+  confirmed,
+  onReset,
+}: {
+  name: string;
+  email: string;
+  confirmed: boolean;
+  onReset: () => void;
+}) {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -244,6 +254,7 @@ function SentState({ name, email, onReset }: { name: string; email: string; onRe
       <p className="mt-4 max-w-md text-lg leading-relaxed text-paper-dim">
         It&apos;s on its way to my inbox in Karachi. I&apos;ll reply to{" "}
         <span className="text-paper">{email}</span>.
+        {confirmed && <> A copy of your brief is waiting in your inbox too.</>}
       </p>
       <button
         type="button"
@@ -265,6 +276,7 @@ export function BriefBuilder({ onSent }: { onSent?: () => void }) {
   const [website, setWebsite] = useState(""); // honeypot
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
 
   const toggle = (id: ServiceId) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
@@ -288,6 +300,7 @@ export function BriefBuilder({ onSent }: { onSent?: () => void }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      setConfirmed(Boolean(data.confirmed));
       setStatus("sent");
       onSent?.();
     } catch (err) {
@@ -308,7 +321,7 @@ export function BriefBuilder({ onSent }: { onSent?: () => void }) {
       <div className="lg:col-span-7">
         <AnimatePresence mode="wait" initial={false}>
           {status === "sent" ? (
-            <SentState key="sent" name={name} email={email} onReset={reset} />
+            <SentState key="sent" name={name} email={email} confirmed={confirmed} onReset={reset} />
           ) : (
             <motion.form
               key="form"
