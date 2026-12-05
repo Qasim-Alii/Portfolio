@@ -47,17 +47,41 @@ function chip(text: string) {
   return `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 12px;border-radius:999px;background:#f3fbd6;border:1px solid #dcef9a;font:600 13px/1.5 ${font};color:#3f4d06;">${esc(text)}</span>`;
 }
 
-export function buildBriefEmail(b: Brief) {
+/**
+ * `owner`  — the notification Qasim receives.
+ * `client` — the confirmation copy sent back to the visitor.
+ */
+export function buildBriefEmail(b: Brief, variant: "owner" | "client" = "owner") {
+  const client = variant === "client";
   const first = b.name.split(" ")[0] || b.name;
   const needsText = b.needs.length ? b.needs.join(", ") : "Not specified";
   const when = submittedAt();
   const host = b.siteUrl.replace(/^https?:\/\//, "");
 
-  const subject = `Project brief from ${b.name} · ${needsText}`;
+  const subject = client
+    ? `Thanks ${first} — I've received your project brief`
+    : `Project brief from ${b.name} · ${needsText}`;
+
+  const preheader = client
+    ? `A copy of the brief you sent ${b.ownerName}: ${needsText}.`
+    : `${first} sent a project brief: ${needsText}${b.timeline ? ` · ${b.timeline}` : ""}.`;
+
+  const title = client ? `Thanks, ${first} — your brief is in.` : `Project brief from ${b.name}`;
+
+  const intro = client
+    ? `I've received the project brief you sent through my portfolio. Here's a copy for your records — I'll reply to you at this address.`
+    : "";
+
+  const footerHtml = client
+    ? `Have something to add? Just reply to this email — it comes straight to me.<br /><br />
+       <span style="color:#141414;font-weight:600;">${esc(b.ownerName)}</span><br />
+       <a href="${esc(b.siteUrl)}" style="color:#4a5b00;text-decoration:underline;">${esc(host)}</a>`
+    : `Reply to this email to continue the conversation.`;
 
   const text = [
-    `PROJECT BRIEF — ${b.ownerName.toUpperCase()}`,
-    `Submitted ${when} via ${host}`,
+    client ? `Hi ${first},` : `PROJECT BRIEF — ${b.ownerName.toUpperCase()}`,
+    client ? "" : `Submitted ${when} via ${host}`,
+    ...(client ? [intro, "", `Submitted ${when} via ${host}`] : []),
     "",
     `Name:         ${b.name}`,
     `Email:        ${b.email}`,
@@ -68,13 +92,15 @@ export function buildBriefEmail(b: Brief) {
     "-------",
     b.details || "No extra details were added.",
     "",
-    "Reply to this email to continue the conversation.",
+    client
+      ? `Have something to add? Just reply to this email — it comes straight to me.\n\n${b.ownerName}\n${b.siteUrl}`
+      : "Reply to this email to continue the conversation.",
   ].join("\n");
 
   const html = `<!doctype html>
 <html>
   <body style="margin:0;padding:0;background:#f4f4f0;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(first)} sent a project brief: ${esc(needsText)}${b.timeline ? ` · ${esc(b.timeline)}` : ""}.</div>
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f0;padding:32px 12px;">
       <tr>
         <td align="center">
@@ -91,7 +117,8 @@ export function buildBriefEmail(b: Brief) {
             <!-- Title -->
             <tr>
               <td style="padding:30px 32px 6px;">
-                <h1 style="margin:0;font:700 24px/1.25 ${font};letter-spacing:-0.4px;color:#0f0f0f;">Project brief from ${esc(b.name)}</h1>
+                <h1 style="margin:0;font:700 24px/1.25 ${font};letter-spacing:-0.4px;color:#0f0f0f;">${esc(title)}</h1>
+                ${intro ? `<p style="margin:12px 0 0;font:400 15px/1.7 ${font};color:#2a2a2a;">${esc(intro)}</p>` : ""}
                 <p style="margin:8px 0 0;font:400 14px/1.6 ${font};color:#77776f;">
                   Submitted ${esc(when)} via
                   <a href="${esc(b.siteUrl)}" style="color:#4a5b00;text-decoration:underline;">${esc(host)}</a>
@@ -125,7 +152,7 @@ export function buildBriefEmail(b: Brief) {
             <tr>
               <td style="padding:22px 32px 28px;">
                 <p style="margin:0;padding-top:18px;border-top:1px solid #ecece7;font:400 13px/1.6 ${font};color:#8a8a84;">
-                  Reply to this email to continue the conversation.
+                  ${footerHtml}
                 </p>
               </td>
             </tr>
